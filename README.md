@@ -22,6 +22,18 @@ The application is organized around a shared `LLMProvider` protocol.
 
 This structure provides a foundation for adding further LLM capabilities without coupling API routes to a specific provider.
 
+## Roadmap
+
+| Stage | Focus | Status |
+|---|---|---|
+| Stage 1 | LLM Foundation & Provider Lifecycle | Completed |
+| Stage 2 | Structured Outputs | Planned |
+| Stage 3 | Tool Calling | Planned |
+| Stage 4 | Streaming | Planned |
+| Stage 5 | Embeddings & RAG | Planned |
+| Stage 6 | Agent Engineering | Planned |
+| Stage 7 | Production AI Engineering | Planned |
+
 ## Requirements
 
 - Python 3.15
@@ -133,5 +145,3 @@ ruff format --check app tests
 ```
 
 The GitHub Actions workflow runs Ruff and the test suite on pull requests targeting `main` and pushes to `main`. The test suite must maintain at least 80% coverage.
-
-[![CI](https://github.com/hcipek/ai-engineering-week1/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hcipek/ai-engineering-week1/actions/workflows/ci.yml)
