@@ -2,6 +2,7 @@ from unittest.mock import MagicMock
 
 from app.dependencies.llm import get_llm_provider
 
+
 def test_get_llm_provider_returns_provider_from_app_state(mock_provider):
     # Arrange
     mock_request = MagicMock()

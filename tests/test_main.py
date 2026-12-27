@@ -4,6 +4,7 @@ import pytest
 
 from app.main import app
 
+
 @pytest.mark.asyncio
 async def test_lifespan_creates_and_closes_provider(monkeypatch, mock_provider):
     # Arrange

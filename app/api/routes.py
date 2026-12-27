@@ -1,4 +1,5 @@
 import logging
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -10,11 +11,13 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
+
 @router.post("/chat", response_model=ChatResponse)
-async def chat(request: ChatRequest,
-    provider: LLMProvider = Depends(get_llm_provider)):
+async def chat(
+    request: ChatRequest, provider: Annotated[LLMProvider, Depends(get_llm_provider)]
+):
     try:
         return await provider.generate(request.message)
-    except LLMError as e:
-        logger.exception("LLM request failed: %s", str(e))
+    except LLMError:
+        logger.exception("LLM request failed")
         raise HTTPException(status_code=502, detail="AI provider request failed.")

@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from app.api.routes import router
 from app.services.llm.provider_factory import get_provider
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Application startup
@@ -15,18 +16,16 @@ async def lifespan(app: FastAPI):
     # Application shutdown
     await app.state.llm_provider.close()
 
+
 app = FastAPI(
-    title="AI Engineering API", 
-    version="1.0.0", 
+    title="AI Engineering API",
+    version="1.0.0",
     description="A simple LLM-powered chat API",
-    lifespan=lifespan
+    lifespan=lifespan,
 )
 
-app.include_router(
-    router, 
-    prefix="/api/v1", 
-    tags=["Chat"]
-)
+app.include_router(router, prefix="/api/v1", tags=["Chat"])
+
 
 @app.get("/health")
 async def health_check():

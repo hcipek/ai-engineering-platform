@@ -3,6 +3,7 @@ from anthropic import AnthropicError, AsyncAnthropic
 from app.schemas.chat import ChatResponse
 from app.services.llm.base import SYSTEM_PROMPT, LLMError
 
+
 class ClaudeProvider:
     def __init__(self, api_key: str, model: str):
         self._client = AsyncAnthropic(api_key=api_key)
