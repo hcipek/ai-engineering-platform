@@ -14,14 +14,8 @@ class OpenAIProvider:
             response = await self._client.chat.completions.create(
                 model=self._model,
                 messages=[
-                    {
-                        "role": "system",
-                        "content": SYSTEM_PROMPT
-                    },
-                    {
-                        "role": "user",
-                        "content": message
-                    }
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": message},
                 ],
             )
 
@@ -33,3 +27,6 @@ class OpenAIProvider:
             raise LLMError("AI Model returned an empty response.")
 
         return ChatResponse(answer=answer, model=self._model)
+
+    async def close(self) -> None:
+        await self._client.close()

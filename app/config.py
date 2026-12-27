@@ -1,9 +1,11 @@
 from pydantic import BaseModel
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+
 class ProviderConfig(BaseModel):
     api_key: str
     model: str
+
 
 class Settings(BaseSettings):
     llm_provider: str = "openai"
@@ -15,5 +17,6 @@ class Settings(BaseSettings):
         extra="ignore",
         env_nested_delimiter="__",
     )
+
 
 settings = Settings()

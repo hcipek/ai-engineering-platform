@@ -3,6 +3,7 @@ from anthropic import AnthropicError, AsyncAnthropic
 from app.schemas.chat import ChatResponse
 from app.services.llm.base import SYSTEM_PROMPT, LLMError
 
+
 class ClaudeProvider:
     def __init__(self, api_key: str, model: str):
         self._client = AsyncAnthropic(api_key=api_key)
@@ -13,7 +14,7 @@ class ClaudeProvider:
             response = await self._client.messages.create(
                 model=self._model,
                 max_tokens=16000,
-                system=SYSTEM_PROMPT,  # iki provider'ın ortak sabiti
+                system=SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": message}],
                 output_config={"effort": "low"},
             )
@@ -26,3 +27,6 @@ class ClaudeProvider:
         if not answer:
             raise LLMError("Empty response")
         return ChatResponse(answer=answer, model=self._model)
+
+    async def close(self) -> None:
+        await self._client.close()
