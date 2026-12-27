@@ -15,7 +15,7 @@ def test_successful_chat_request(client, mock_provider):
 
     assert response.status_code == 200
     assert response.json() == {"answer": "Hello!", "model": "gpt-4"}
-    mock_provider.generate.assert_called_once_with("Hello!")
+    mock_provider.generate.assert_awaited_once_with("Hello!")
 
 
 def test_failed_502_status_returning_chat_request(client, mock_provider):
@@ -27,7 +27,7 @@ def test_failed_502_status_returning_chat_request(client, mock_provider):
 
     assert response.status_code == 502
     assert response.json() == {"detail": "AI provider request failed."}
-    mock_provider.generate.assert_called_once_with("Hello!")
+    mock_provider.generate.assert_awaited_once_with("Hello!")
 
 
 @pytest.mark.parametrize(
